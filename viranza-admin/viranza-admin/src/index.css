@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold:       #D4AF37;
+  --gold-light: #E8CC6A;
+  --gold-dim:   #9A7D20;
+  --black:      #0A0A0A;
+  --dark2:      #111111;
+  --dark3:      #1A1A1A;
+  --dark4:      #242424;
+  --dark5:      #2E2E2E;
+  --cream:      #F5F5F0;
+  --muted:      #888888;
+  --border:     rgba(212,175,55,0.18);
+  --border-dim: rgba(255,255,255,0.07);
+  --sidebar-w:  240px;
+  --green:      #4CAF7D;
+  --red:        #E24B4A;
+  --blue:       #4A90D9;
+  --orange:     #E8924A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body { background: var(--dark2); color: var(--cream); font-family: 'Inter', sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--dark3); }
+::-webkit-scrollbar-thumb { background: var(--dark5); border-radius: 3px; }
+.font-serif { font-family: 'Cormorant Garamond', serif; }
+.eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); }
+
+/* ── Admin card ── */
+.admin-card {
+  background: var(--dark3);
+  border: 0.5px solid var(--border);
+  border-radius: 2px;
+}
+
+/* ── Status badges ── */
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; font-size: 10px; letter-spacing: 0.08em; border-radius: 2px; font-weight: 500; text-transform: uppercase; }
+.badge-green  { background: rgba(76,175,125,0.12); color: var(--green);  border: 0.5px solid rgba(76,175,125,0.3); }
+.badge-red    { background: rgba(226,75,74,0.12);  color: var(--red);    border: 0.5px solid rgba(226,75,74,0.3); }
+.badge-gold   { background: rgba(212,175,55,0.1);  color: var(--gold);   border: 0.5px solid rgba(212,175,55,0.3); }
+.badge-blue   { background: rgba(74,144,217,0.12); color: var(--blue);   border: 0.5px solid rgba(74,144,217,0.3); }
+.badge-muted  { background: rgba(136,136,136,0.12); color: var(--muted); border: 0.5px solid rgba(136,136,136,0.2); }
+
+/* ── Buttons ── */
+.btn-primary { background: var(--gold); color: var(--black); border: none; padding: 0.6rem 1.25rem; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; font-family: 'Inter',sans-serif; font-weight: 500; transition: background 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-ghost { background: transparent; color: var(--cream); border: 0.5px solid rgba(255,255,255,0.15); padding: 0.6rem 1.25rem; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: border-color 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.btn-icon { background: none; border: 0.5px solid var(--border-dim); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--muted); transition: color 0.2s, border-color 0.2s; }
+.btn-icon:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ── Table ── */
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th { font-size: 10px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; padding: 0.75rem 1rem; text-align: left; border-bottom: 0.5px solid var(--border); font-weight: 400; }
+.admin-table td { padding: 0.9rem 1rem; font-size: 13px; color: var(--cream); border-bottom: 0.5px solid var(--border-dim); }
+.admin-table tr:hover td { background: rgba(212,175,55,0.03); }
+
+/* ── Input ── */
+.admin-input { background: var(--dark4); border: 0.5px solid var(--border-dim); color: var(--cream); padding: 0.6rem 0.875rem; font-size: 13px; outline: none; font-family: 'Inter',sans-serif; width: 100%; transition: border-color 0.15s; }
+.admin-input:focus { border-color: rgba(212,175,55,0.4); }
+.admin-input::placeholder { color: var(--muted); }
+.admin-select { background: var(--dark4); border: 0.5px solid var(--border-dim); color: var(--cream); padding: 0.6rem 0.875rem; font-size: 13px; outline: none; cursor: pointer; width: 100%; }
+
+/* ── Tooltip ── */
+.recharts-tooltip-wrapper { outline: none; }
+
+/* ── Fade in ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp 0.3s ease forwards; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; }

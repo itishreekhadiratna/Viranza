@@ -1,0 +1,5 @@
+com\viranza\auth\AuthIntegrationTest.class
+com\viranza\product\ProductServiceTest.class
+com\viranza\coupon\CouponServiceTest.class
+com\viranza\config\JwtTokenProviderTest.class
+com\viranza\product\ProductIntegrationTest.class
